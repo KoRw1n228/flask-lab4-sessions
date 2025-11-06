@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+    
+    <h2>Login</h2>
+
+    <!-- Додаємо id, щоб стилізувати цю форму окремо -->
+    <form action="{{ url_for('login') }}" method="POST" id="login-form">
+        <div>
+            <label for="username">User name</label>
+            <input type="text" id="username" name="username" required>
+        </div>
+        <div>
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required>
+        </div>
+        <div>
+            <!-- Обертаємо кнопку в div, щоб вона була на 100% ширини -->
+            <button type="submit">Sign in</button>
+        </div>
+    </form>
+
+{% endblock %}

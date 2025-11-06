@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+    <h2>Ласкаво просимо до сторінки, {{ user }}!</h2> [cite: 20, 22]
+    <p>Тут ви можете отримати інформацію та вийти з системи.</p> [cite: 21]
+
+    <a href="{{ url_for('logout') }}">
+        <button>Вийти</button>
+    </a>
+
+    <hr>
+
+    <h3>Управління Кукі</h3>
+
+    <h4>Додати кукі:</h4> [cite: 34]
+    <form action="{{ url_for('add_cookie') }}" method="POST">
+        <label>Ключ:</label> [cite: 35]
+        <input type="text" name="cookie_key" required>
+        <label>Значення:</label> [cite: 39]
+        <input type="text" name="cookie_value" required>
+        <label>Термін дії (сек):</label> [cite: 40]
+        <input type="number" name="cookie_expiry" min="1" required>
+        <button type="submit">Додати кукі</button> [cite: 36]
+    </form>
+
+    <h4>Видалити кукі за ключем:</h4>
+    <form action="{{ url_for('delete_cookie') }}" method="POST">
+        <label>Ключ:</label> [cite: 38]
+        <input type="text" name="cookie_key" required>
+        <button type="submit">Видалити кукі за ключем</button> [cite: 41]
+    </form>
+
+    <h4>Видалити всі кукі:</h4>
+    <form action="{{ url_for('delete_all_cookies') }}" method="POST">
+        <button type="submit">Видалити всі кукі</button> [cite: 43]
+    </form>
+
+    <h4>Список всіх кукі:</h4> [cite: 44]
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Ключ</th> [cite: 45]
+                <th>Значення</th> [cite: 49]
+            </tr>
+        </thead>
+        <tbody>
+            {% for key, value in cookies.items() %}
+            <tr>
+                <td>{{ key }}</td>
+                <td>{{ value }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <hr>
+
+    <h3>Налаштування теми</h3>
+    <p>Виберіть кольорову схему:</p>
+    <a href="{{ url_for('set_theme', theme='light') }}"><button>Світла</button></a>
+    <a href="{{ url_for('set_theme', theme='dark') }}"><button>Темна</button></a>
+    {% endblock %}
